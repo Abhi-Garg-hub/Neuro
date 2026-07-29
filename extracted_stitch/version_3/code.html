@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NeuroBrain - Creative Optimization Comparison</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        /* Simple slider styles */
+        .comparison-slider {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            border-radius: 0.5rem;
+            background-color: #f8f9ff;
+        }
+        .comparison-image-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+        .comparison-image-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 50%; /* Initial state */
+            height: 100%;
+            overflow: hidden;
+            z-index: 10;
+        }
+        .comparison-img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+        .comparison-overlay-img {
+            display: block;
+            width: 200%; /* Important: double width to counter the 50% container */
+            max-width: none;
+            height: 100%;
+            object-fit: cover;
+            object-position: left center;
+        }
+        .comparison-handle {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 2px;
+            background-color: #004ac6; /* primary */
+            z-index: 20;
+            cursor: ew-resize;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .comparison-handle-button {
+            width: 32px;
+            height: 32px;
+            background-color: white;
+            border: 2px solid #004ac6;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #004ac6;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error-container": "#93000a",
+                    "surface-container-highest": "#d5e3fc",
+                    "on-surface": "#0d1c2e",
+                    "error-container": "#ffdad6",
+                    "on-tertiary-container": "#ffede1",
+                    "on-error": "#ffffff",
+                    "surface-container-high": "#dce9ff",
+                    "tertiary-container": "#a65900",
+                    "on-secondary-fixed-variant": "#005049",
+                    "secondary-container": "#86f2e4",
+                    "outline": "#737686",
+                    "on-background": "#0d1c2e",
+                    "on-tertiary-fixed-variant": "#6e3900",
+                    "on-primary-fixed-variant": "#003ea8",
+                    "inverse-surface": "#233144",
+                    "surface": "#f8f9ff",
+                    "primary-container": "#2563eb",
+                    "secondary-fixed-dim": "#6bd8cb",
+                    "surface-tint": "#0053db",
+                    "primary": "#004ac6",
+                    "background": "#f8f9ff",
+                    "tertiary-fixed": "#ffdcc3",
+                    "surface-variant": "#d5e3fc",
+                    "on-surface-variant": "#434655",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-container": "#006f66",
+                    "on-secondary-fixed": "#00201d",
+                    "on-primary-fixed": "#00174b",
+                    "inverse-on-surface": "#eaf1ff",
+                    "primary-fixed": "#dbe1ff",
+                    "error": "#ba1a1a",
+                    "outline-variant": "#c3c6d7",
+                    "on-secondary": "#ffffff",
+                    "surface-bright": "#f8f9ff",
+                    "on-tertiary-fixed": "#2f1500",
+                    "surface-dim": "#ccdbf3",
+                    "tertiary-fixed-dim": "#ffb77d",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-fixed": "#89f5e7",
+                    "on-primary": "#ffffff",
+                    "surface-container": "#e6eeff",
+                    "primary-fixed-dim": "#b4c5ff",
+                    "secondary": "#006a61",
+                    "surface-container-low": "#eff4ff",
+                    "inverse-primary": "#b4c5ff",
+                    "on-primary-container": "#eeefff",
+                    "tertiary": "#824500"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "stack-md": "16px",
+                    "gutter": "16px",
+                    "container-padding": "24px",
+                    "stack-sm": "8px",
+                    "section-gap": "64px",
+                    "unit": "4px",
+                    "stack-lg": "32px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Geist"],
+                    "body-lg": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "body-md": ["Inter"],
+                    "data-mono": ["Geist"],
+                    "display-lg": ["Geist"],
+                    "label-md": ["Geist"],
+                    "headline-lg": ["Geist"],
+                    "headline-sm": ["Geist"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "data-mono": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+            }
+          }
+        }
+      }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md m-0 p-0 overflow-x-hidden">
+<!-- TopNavBar -->
+<header class="bg-surface border-b border-outline-variant docked full-width top-0 sticky z-40 flex justify-between items-center w-full px-container-padding h-16 ml-64 max-w-[calc(100%-16rem)] shadow-none">
+<div class="flex items-center gap-stack-lg">
+<span class="font-headline-md text-headline-md font-black text-on-surface tracking-tight">NeuroBrain</span>
+<nav class="hidden md:flex gap-gutter">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors py-2" href="#">Dashboard</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors py-2" href="#">Projects</a>
+</nav>
+</div>
+<div class="flex items-center gap-stack-md">
+<button class="bg-primary text-on-primary font-label-md text-label-md px-4 py-2 rounded-lg hover:opacity-90 active:scale-95 transition-all shadow-sm">
+                New Analysis
+            </button>
+<button class="text-on-surface-variant hover:text-primary transition-colors relative">
+<span class="material-symbols-outlined icon-fill">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<div class="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant overflow-hidden cursor-pointer active:opacity-80 transition-opacity">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A professional headshot of a person looking directly at the camera. The background is a neutral light gray. The lighting is soft and studio-quality, creating a high-contrast, modern corporate aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZE0T2GiD5yncBxiZKqDHdw6b2dZGTbKi_VClctQHpSwShYByT1Ivak_tpxJY3XoxbpUq4HIXt5yHRfhoM2YWma2Wq9Gb-Gnxdw_0nT8p3s6A4zvpzka44V3UnU1eP6v2OvwYmcWlcJkoGt6vngo34IY8lb-x6-8OZYAXV4lgIX2Qh8z3IBcSYNCpcjyZt86LsS3evI5ecAMbM5IQn_V0Ncv4d1VBWFsWX1aY0tzdu6LKYnLKW0AWY0pfSM9oSv9flrm9SPu8P-wyA"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="bg-inverse-surface border-r border-outline-variant shadow-sm fixed left-0 top-0 h-full w-64 flex flex-col h-full py-6 px-4 z-50">
+<div class="flex items-center gap-3 mb-8 px-2">
+<div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary text-[20px]">psychology</span>
+</div>
+<div>
+<h1 class="font-headline-sm text-headline-sm font-bold text-surface-bright leading-tight">NeuroBrain</h1>
+<span class="font-label-md text-label-md text-surface-variant/70">Enterprise Workspace</span>
+</div>
+</div>
+<button class="w-full bg-primary-container text-on-primary-container font-label-md text-label-md py-2.5 px-4 rounded-lg flex items-center justify-center gap-2 mb-8 hover:bg-surface-tint hover:text-on-primary transition-colors duration-200">
+<span class="material-symbols-outlined text-[18px]">add</span>
+            New Project
+        </button>
+<nav class="flex-1 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-body-md text-body-md text-on-surface-variant/80 hover:text-on-surface hover:bg-surface-container-high transition-colors duration-200 cursor-pointer active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-body-md text-body-md text-on-surface-variant/80 hover:text-on-surface hover:bg-surface-container-high transition-colors duration-200 cursor-pointer active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]">folder_open</span>
+                Projects
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-body-md text-body-md text-on-surface-variant/80 hover:text-on-surface hover:bg-surface-container-high transition-colors duration-200 cursor-pointer active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]">photo_library</span>
+                Asset Library
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-body-md text-body-md text-on-surface-variant/80 hover:text-on-surface hover:bg-surface-container-high transition-colors duration-200 cursor-pointer active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]">cloud_upload</span>
+                Upload Center
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-body-md text-body-md text-on-surface-variant/80 hover:text-on-surface hover:bg-surface-container-high transition-colors duration-200 cursor-pointer active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]">analytics</span>
+                Analysis
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-body-md text-body-md text-primary border-l-2 border-primary bg-primary-container/10 transition-colors duration-200 cursor-pointer active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px] icon-fill">auto_awesome</span>
+                Optimization
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-body-md text-body-md text-on-surface-variant/80 hover:text-on-surface hover:bg-surface-container-high transition-colors duration-200 cursor-pointer active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]">assessment</span>
+                Reports
+            </a>
+</nav>
+<div class="mt-auto border-t border-outline-variant/30 pt-4 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg font-body-sm text-body-sm text-surface-variant/70 hover:text-surface-bright hover:bg-surface-container-high transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[18px]">group</span>
+                Team
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg font-body-sm text-body-sm text-surface-variant/70 hover:text-surface-bright hover:bg-surface-container-high transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[18px]">settings</span>
+                Settings
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg font-body-sm text-body-sm text-surface-variant/70 hover:text-surface-bright hover:bg-surface-container-high transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[18px]">account_circle</span>
+                User Profile
+            </a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-64 p-container-padding flex flex-col gap-stack-lg min-h-[calc(100vh-64px)] bg-background">
+<!-- Page Header -->
+<div class="flex justify-between items-end">
+<div>
+<nav class="flex items-center gap-2 font-label-md text-label-md text-on-surface-variant mb-2">
+<a class="hover:text-primary transition-colors" href="#">Projects</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<a class="hover:text-primary transition-colors" href="#">Summer Campaign '24</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-on-surface">Creative Optimization</span>
+</nav>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Creative Variant Analysis</h2>
+</div>
+<div class="flex items-center gap-stack-sm">
+<button class="bg-surface border border-outline-variant text-primary font-label-md text-label-md px-4 py-2 rounded-lg flex items-center gap-2 hover:bg-surface-container transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]">save</span>
+                    Save as Version
+                </button>
+<button class="bg-primary text-on-primary font-label-md text-label-md px-4 py-2 rounded-lg flex items-center gap-2 hover:bg-surface-tint active:scale-95 transition-all shadow-sm">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                    Download Asset
+                </button>
+</div>
+</div>
+<!-- Dashboard Widgets (Bento Grid) -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Metrics Card -->
+<div class="col-span-12 md:col-span-5 bg-surface border border-outline-variant rounded-xl p-stack-md shadow-sm flex flex-col gap-4">
+<div class="flex items-center justify-between border-b border-outline-variant/50 pb-2">
+<h3 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">monitoring</span>
+                        Predicted Performance Lift
+                    </h3>
+<span class="bg-surface-container-highest text-primary font-label-md text-label-md px-2 py-1 rounded-md">High Confidence</span>
+</div>
+<div class="grid grid-cols-2 gap-4 flex-1">
+<div class="bg-surface-container-low rounded-lg p-4 border border-outline-variant/30 flex flex-col justify-center">
+<span class="font-label-md text-label-md text-on-surface-variant mb-1 uppercase tracking-wider">Attention Score</span>
+<div class="flex items-baseline gap-2">
+<span class="font-display-lg text-display-lg text-on-surface">84</span>
+<span class="font-body-sm text-body-sm text-secondary font-medium flex items-center bg-secondary-container/30 px-1.5 py-0.5 rounded">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span>
+                                +12%
+                            </span>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-lg p-4 border border-outline-variant/30 flex flex-col justify-center">
+<span class="font-label-md text-label-md text-on-surface-variant mb-1 uppercase tracking-wider">CTA Visibility</span>
+<div class="flex items-baseline gap-2">
+<span class="font-display-lg text-display-lg text-on-surface">92</span>
+<span class="font-body-sm text-body-sm text-secondary font-medium flex items-center bg-secondary-container/30 px-1.5 py-0.5 rounded">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span>
+                                +18%
+                            </span>
+</div>
+</div>
+</div>
+</div>
+<!-- AI Summary Card -->
+<div class="col-span-12 md:col-span-7 bg-surface border border-outline-variant rounded-xl p-stack-md shadow-sm flex flex-col gap-4">
+<div class="flex items-center justify-between border-b border-outline-variant/50 pb-2">
+<h3 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary icon-fill">auto_awesome</span>
+                        Optimization Summary
+                    </h3>
+</div>
+<div class="flex-1 flex flex-col justify-center">
+<ul class="space-y-3">
+<li class="flex items-start gap-3">
+<div class="w-6 h-6 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[14px]">contrast</span>
+</div>
+<div>
+<strong class="font-body-md text-body-md text-on-surface block">Increased headline contrast</strong>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Adjusted typography weight and color against the background to improve readability by 24% for fast-scrolling users.</span>
+</div>
+</li>
+<li class="flex items-start gap-3">
+<div class="w-6 h-6 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[14px]">ads_click</span>
+</div>
+<div>
+<strong class="font-body-md text-body-md text-on-surface block">Moved CTA to hot zone</strong>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Relocated the 'Shop Now' button to the bottom right quadrant, aligning with natural eye-tracking paths.</span>
+</div>
+</li>
+<li class="flex items-start gap-3">
+<div class="w-6 h-6 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[14px]">blur_on</span>
+</div>
+<div>
+<strong class="font-body-md text-body-md text-on-surface block">Reduced background clutter</strong>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Applied a subtle radial gradient mask to secondary elements, forcing focus onto the primary product asset.</span>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<!-- Comparison Visualizer -->
+<div class="bg-surface border border-outline-variant rounded-xl shadow-sm flex flex-col overflow-hidden">
+<div class="flex items-center justify-between p-4 border-b border-outline-variant bg-surface-container-lowest">
+<div class="flex items-center gap-4 w-full">
+<div class="flex-1 text-center font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Original Creative</div>
+<div class="bg-surface-container-high rounded-full px-3 py-1 font-data-mono text-data-mono text-on-surface border border-outline-variant flex items-center gap-2 cursor-help" title="Drag slider to compare">
+<span class="material-symbols-outlined text-[16px]">compare</span>
+                        Interactive View
+                    </div>
+<div class="flex-1 text-center font-label-md text-label-md text-primary uppercase tracking-wider font-bold">Optimized Variant</div>
+</div>
+</div>
+<div class="p-6 bg-surface-container-low flex justify-center items-center min-h-[500px]">
+<!-- JS Driven Slider Component -->
+<div class="comparison-slider w-full max-w-4xl shadow-md border border-outline-variant h-[450px]" id="image-compare">
+<!-- Base Image (Optimized - Right Side) -->
+<div class="comparison-image-container">
+<img alt="Optimized Ad Variant" class="comparison-img" data-alt="A highly optimized digital marketing advertisement for a red Nike running shoe. The shoe is isolated on a clean, minimalist dark studio background with a subtle spotlight effect. Text is completely removed to focus purely on the product. The lighting is dramatic and cinematic, creating a high-contrast, modern SaaS aesthetic perfect for a performance marketing creative." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0y9aq9Kmt_t1KD0xaWWLjiwx30r5IrV4_-McujfLYlzKa1xtBQVuOaHUwXpkz3PrbSUXw63r1XF9g1Tf-WExJw0tE2D7KG3KLKMCXojfvqKR2FRJM1sjiFqQWY7E8MG6hQDdDUwxww8J-B1i8BLFkiJxfH8J7MLds9EKDulIWpQYG86AKPEFBIcIWFEwTLAmeRuMe2o0pJB3VSQwy6N0gV51VXIu0rlqDdKLTxK_9WukbiLFOZHZE9mKbgYNxW5M90GYoyptg-Rxh"/>
+<!-- Simulated AI UI Overlay for Right side -->
+<div class="absolute bottom-6 right-6 border-2 border-secondary bg-surface/90 px-4 py-2 rounded-lg shadow-lg flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[16px]">center_focus_strong</span>
+<span class="font-label-md text-label-md text-on-surface">CTA Hotspot Optimized</span>
+</div>
+</div>
+<!-- Overlay Image (Original - Left Side) -->
+<div class="comparison-image-overlay" id="compare-overlay">
+<img alt="Original Ad Creative" class="comparison-overlay-img" data-alt="A messy digital marketing advertisement for a red Nike running shoe. The layout is somewhat cluttered, the background has a slightly washed-out sepia tone, making the shoe pop less. The lighting is flat and uninspiring, representing an unoptimized, generic e-commerce photo before AI enhancement." id="overlay-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_PHeFyD99tMmcOe6iX0dk4ggOnNfA5tN63VNqHmRrWjFuxU9KCsZQyOxzAIwax_bSo3gwq1HngLvWawgLpFyNP0VodQdJ4l1VAOlrbFxudpUezFE5Zlc8M8qPu_89WIyslWKx38Pf5oUhliyBQNKXoeyzW3vtXsiYMK5AjITc91SoWjZ92mqMm0-ML1STNufK_W9c18Yaxu7EwCZUV2ozr5rtJhn57ZuWgXO2Om6sw22Xstqp7OnFZloKV50RSPGzoCvGxhdEDJ9B"/>
+<!-- Simulated AI UI Overlay for Left side -->
+<div class="absolute top-1/4 left-1/4 w-32 h-32 border-2 border-error/50 border-dashed rounded-full flex items-center justify-center bg-error/10">
+<span class="bg-error text-on-error font-label-md text-label-md px-2 py-0.5 rounded text-[10px]">Low Contrast Zone</span>
+</div>
+</div>
+<!-- Slider Handle -->
+<div class="comparison-handle" id="compare-handle">
+<div class="comparison-handle-button">
+<span class="material-symbols-outlined text-[18px]">swap_horiz</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script>
+        // Simple Vanilla JS for the comparison slider
+        document.addEventListener('DOMContentLoaded', function() {
+            const slider = document.getElementById('image-compare');
+            const overlay = document.getElementById('compare-overlay');
+            const handle = document.getElementById('compare-handle');
+            const overlayImg = document.getElementById('overlay-img');
+            
+            let isDragging = false;
+
+            // Ensure overlay image width matches the container exactly to prevent squishing
+            function updateOverlayImageWidth() {
+                const sliderWidth = slider.offsetWidth;
+                overlayImg.style.width = sliderWidth + 'px';
+            }
+            
+            window.addEventListener('resize', updateOverlayImageWidth);
+            updateOverlayImageWidth();
+
+            function slide(e) {
+                if (!isDragging) return;
+                
+                // Get x coordinate relative to the slider container
+                let rect = slider.getBoundingClientRect();
+                let x;
+                
+                if (e.type.includes('mouse')) {
+                    x = e.clientX - rect.left;
+                } else if (e.type.includes('touch')) {
+                    x = e.touches[0].clientX - rect.left;
+                }
+
+                // Constrain within bounds
+                if (x < 0) x = 0;
+                if (x > rect.width) x = rect.width;
+
+                // Calculate percentage
+                let percentage = (x / rect.width) * 100;
+                
+                // Apply visual updates
+                overlay.style.width = percentage + '%';
+                handle.style.left = percentage + '%';
+            }
+
+            handle.addEventListener('mousedown', () => isDragging = true);
+            handle.addEventListener('touchstart', () => isDragging = true, {passive: true});
+            
+            window.addEventListener('mouseup', () => isDragging = false);
+            window.addEventListener('touchend', () => isDragging = false);
+            
+            window.addEventListener('mousemove', slide);
+            window.addEventListener('touchmove', slide, {passive: true});
+        });
+    </script>
+</body></html>

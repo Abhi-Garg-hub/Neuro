@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyd
+.pytest_cache/
+.venv/
+venv/
+ENV/
+env/
+
+# Node/React/Next.js
+node_modules/
+.next/
+out/
+build/
+dist/
+
+# SQLite databases
+*.db
+*.db-shm
+*.db-wal
+*.sqlite3
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+.env.production
+.env.development
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Media/Uploads (run-time generated)
+media/heatmaps/*
+!media/heatmaps/.gitkeep
+media/uploads/*
+!media/uploads/.gitkeep
+
+# Outputs (run-time generated)
+outputs/heatmaps/*
+!outputs/heatmaps/.gitkeep
+outputs/json/*
+!outputs/json/.gitkeep
+outputs/overlays/*
+!outputs/overlays/.gitkeep
+
+# Data (run-time generated/temporary)
+data/sample_images/*
+!data/sample_images/.gitkeep

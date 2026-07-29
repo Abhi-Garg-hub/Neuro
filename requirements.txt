@@ -1,0 +1,2 @@
+# This file is deprecated. Please install dependencies from the backend folder instead:
+# pip install -r backend/requirements.txt

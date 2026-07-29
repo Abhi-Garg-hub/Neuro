@@ -1,0 +1,100 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: neurobrain_db
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: neurobrain
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - neurobrain_network
+
+  redis:
+    image: redis:7-alpine
+    container_name: neurobrain_redis
+    restart: always
+    ports:
+      - "6379:6379"
+    networks:
+      - neurobrain_network
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: neurobrain_backend
+    restart: always
+    command: python run.py
+    environment:
+      - DATABASE_URL=postgresql://postgres:password@db:5432/neurobrain
+      - REDIS_URL=redis://redis:6379/0
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - GEMINI_BACKUP_KEYS=${GEMINI_BACKUP_KEYS}
+      - UPLOAD_DIR=/app/media/uploads
+      - HEATMAP_DIR=/app/media/heatmaps
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+      - shared-media:/app/media
+    depends_on:
+      - db
+      - redis
+    networks:
+      - neurobrain_network
+
+  celery_worker:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: neurobrain_worker
+    restart: always
+    command: celery -A app.tasks.celery_app worker --loglevel=info
+    environment:
+      - DATABASE_URL=postgresql://postgres:password@db:5432/neurobrain
+      - REDIS_URL=redis://redis:6379/0
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - GEMINI_BACKUP_KEYS=${GEMINI_BACKUP_KEYS}
+      - UPLOAD_DIR=/app/media/uploads
+      - HEATMAP_DIR=/app/media/heatmaps
+    volumes:
+      - ./backend:/app
+      - shared-media:/app/media
+    depends_on:
+      - db
+      - redis
+    networks:
+      - neurobrain_network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: neurobrain_frontend
+    restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:8000
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    depends_on:
+      - backend
+    networks:
+      - neurobrain_network
+
+networks:
+  neurobrain_network:
+    driver: bridge
+
+volumes:
+  pgdata:
+  shared-media:
